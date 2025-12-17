@@ -1,0 +1,1 @@
+export const fmtSymbol = (str: any) => str.replace(/_/g, ' ').replace(/\b\w/g, (char: any) => char.toUpperCase());

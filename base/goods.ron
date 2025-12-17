@@ -1,0 +1,14 @@
+Goods(
+    goods: [
+        (
+            name: "iron_ore",
+            base_price: Price(3500),
+            good_type: RawMaterial, // Maps directly to the Enum!
+        ),
+        (
+            name: "steel",
+            base_price: Price(10500),
+            good_type: RefinedProduct,
+        ),
+    ],
+)
