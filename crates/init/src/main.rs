@@ -135,16 +135,18 @@ async fn main() -> Result<()> {
 
                         let event = MarketEvent::Snapshot(state);
                         if let Ok(binary) = rmp_serde::to_vec_named(&event) {
-                             let _ = tx_data_actor.send(binary);
+                                let _ = tx_data_actor.send(binary);
                         }
                     }
 
                     for agent in &mut agents {
                         agent.act(&tx_orders_actor);
                     }
-
-                    _tick += 1;
-                }
+                    if _tick == 500 {
+                        std::process::exit(0);
+                    }
+                        _tick += 1;
+                    }
                 _ = archive_interval.tick() => {
                     let snapshot = exchange.enriched_snapshot();
                     for (_symbol, (book_snap, _)) in snapshot {
